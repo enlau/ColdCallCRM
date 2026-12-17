@@ -1,4 +1,4 @@
 # Auto detect text files and perform LF normalization
-* linguist-language=Python
 *.html linguist-detectable=false
 *.htm linguist-detectable=false
+* linguist-language=Python

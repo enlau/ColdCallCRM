@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio CRM · Your next client starts here</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#101214;--panel:#181b1e;--line:#2c3035;--muted:#a0a7b0;--accent:#c7f284}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf0f2;font:14px/1.5 system-ui,-apple-system,sans-serif}
+    button,a,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+    a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    input,select,textarea{width:100%;border:1px solid #373d44;border-radius:8px;background:#111416;color:#edf0f2;padding:10px 12px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px #c7f28415}input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+    textarea{resize:vertical}label{display:block;color:#b9c0c9;font-size:12px}label>input,label>select,label>textarea{margin-top:6px}
+    .muted{color:var(--muted)}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#89939f;font-weight:700}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #373d44;border-radius:8px;padding:9px 13px;background:#202428;color:#e5e9ed;white-space:nowrap}
+    .btn:hover{background:#2a3036}.btn.primary{background:var(--accent);border-color:var(--accent);color:#192211;font-weight:650}.btn.primary:hover{background:#dcffa8}
+    .btn.small{padding:5px 9px;font-size:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    .rail{position:fixed;inset:0 auto 0 0;width:205px;padding:26px 18px;border-right:1px solid var(--line);background:#141719;display:flex;flex-direction:column}
+    .brand{font-size:19px;letter-spacing:-.8px;font-weight:750;display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;background:var(--accent);color:#15200d;width:31px;height:31px;border-radius:9px;font-size:20px}
+    .nav-active{margin-top:38px;padding:12px;border-radius:8px;background:#c7f28410;color:var(--accent);border:1px solid #c7f28420}
+    main{margin-left:205px;padding:32px 38px;max-width:1800px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:22px}
+    .online{font-size:12px;color:#b5bfad}.online:before{content:'';display:inline-block;background:var(--accent);width:6px;height:6px;border-radius:50%;margin-right:7px}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:32px 0 24px}h1{font-size:30px;letter-spacing:-1px;font-weight:650;line-height:1.2;margin:0 0 9px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}.stat{padding:20px}.stat strong{display:block;font-size:31px;font-weight:600;margin:13px 0 4px;letter-spacing:-1px}.stat:first-child{border-top:2px solid var(--accent)}
+    .filters{display:flex;gap:6px;overflow:auto;border-bottom:1px solid var(--line);padding:0 16px}.filter{background:none;white-space:nowrap;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:15px 10px;font-size:12px}.filter.active{border-color:var(--accent);color:var(--accent)}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#8e98a4;font-weight:600;background:#141719;padding:13px 20px}td{padding:18px 20px;border-top:1px solid #262b30;font-size:13px}tbody tr:hover{background:#1e2327}
+    .lead-name{font-weight:650;background:none;border:0;padding:0;color:#edf0f2;text-align:left}.lead-name:hover{color:var(--accent)}.avatar{display:grid;place-items:center;flex-shrink:0;width:35px;height:35px;border-radius:9px;background:#2b3332;color:#c7d6b8;font-size:12px;font-weight:700}
+    .badge{display:inline-block;font-size:10px;font-weight:600;border:1px solid #434b53;border-radius:6px;padding:4px 8px;color:#c2cbd5;background:#252b31}.badge.green{color:#c7f284;background:#c7f2840c;border-color:#c7f28430}.badge.amber{color:#edc687;background:#edc6870c;border-color:#edc68730}.badge.red{color:#f0a1a8;background:#f0a1a80c;border-color:#f0a1a830}
+    .overdue{color:#ff969f!important}.empty{text-align:center;padding:66px 20px;color:var(--muted)}.empty strong{display:block;color:#e3e8eb;font-size:18px;margin:10px}
+    .drawer{position:fixed;inset:0 0 0 auto;width:min(780px,100%);background:#15191c;border-left:1px solid #394047;z-index:30;box-shadow:-20px 0 70px #0008;overflow:auto;padding:26px}
+    .drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.tabs{display:flex;gap:8px;margin:24px 0;border-bottom:1px solid var(--line)}.tabs button{padding:10px 12px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted)}.tabs button.active{border-color:var(--accent);color:var(--accent)}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.span-2{grid-column:1/-1}.section-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d5dce4;margin:27px 0 16px}.savebar{position:sticky;bottom:-26px;background:#15191cf5;border-top:1px solid var(--line);padding:16px 0;margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .note{border-left:2px solid #424c56;padding:0 0 22px 18px;margin-left:6px}.note.resolved{border-color:#8dac63}.note p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d3dae1;margin:10px 0}.note time{font-size:11px;color:var(--muted)}
+    #dropzone{border:1px dashed #4b5965;border-radius:12px;text-align:center;padding:28px;background:#1a2024}#dropzone.dragging{border-color:var(--accent);background:#c7f28410}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}.asset{padding:10px;min-width:0}.preview{height:130px;width:100%;object-fit:contain;background:#101315;border-radius:6px}.pdf{display:grid;place-items:center;color:#f0b2b2;font-size:22px}.filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;margin:10px 0;color:var(--muted)}
+    .script-panel{position:fixed;inset:0 0 0 auto;width:345px;z-index:40;padding:24px;background:#1b2021;border-left:1px solid #414b41;overflow:auto;box-shadow:-10px 0 40px #0004}.script-open main{margin-right:345px}.script-open .drawer{right:345px;width:min(780px,calc(100% - 345px))}.script-panel textarea{font-size:14px;line-height:1.8;background:#151a19}
+    dialog{background:#1b2024;color:#edf0f2;border:1px solid #414b55;border-radius:14px;padding:26px;width:min(560px,calc(100% - 28px));margin:auto}dialog::backdrop{background:#0009}code{color:#c7f284;font-size:12px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);z-index:100;background:#d3f6a5;color:#1d2a13;padding:13px 21px;border-radius:10px;box-shadow:0 8px 35px #0008}#toast.error{background:#ffcad0;color:#591922}
+    [hidden]{display:none!important}.row{display:flex;gap:10px;align-items:center}.wrap{flex-wrap:wrap}.spacer{flex:1}.fine{font-size:11px;color:var(--muted)}
+    @media(max-width:1200px){.rail{width:76px;padding:26px 18px}.rail .wordmark,.rail .rail-text,.rail .rail-bottom{display:none}.nav-active{padding:10px;text-align:center}main{margin-left:76px;padding:25px}.intro{align-items:flex-start;flex-direction:column}.stats{gap:10px}.stat{padding:15px}.script-open main{margin-right:0}}
+    @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.rail{display:none}main{margin-left:0;padding:18px}.topbar{padding-bottom:16px}.stat strong{font-size:27px}h1{font-size:27px}.field-grid{grid-template-columns:1fr}.span-2{grid-column:auto}.drawer{padding:20px}.gallery{grid-template-columns:1fr 1fr}.script-panel{width:min(345px,90%)}.script-open .drawer{right:0;width:100%}.savebar{bottom:-20px}.topbar .eyebrow{display:none}}
+  </style>
+</head>
+<body>
+  {% if login_view %}
+  <div style="min-height:100vh;display:grid;place-items:center;padding:24px">
+    <section class="card" style="width:min(420px,100%);padding:32px">
+      <div class="brand"><span class="mark">s</span>studio<span class="muted">crm</span></div>
+      <h1 style="font-size:25px;margin-top:28px">Your workspace, secured.</h1>
+      {% if configured %}
+      <p class="muted" style="margin:14px 0 24px">Enter your password to open your CRM.</p>
+      {% if error %}<p role="alert" class="overdue" style="margin-bottom:16px">{{ error }}</p>{% endif %}
+      <form action="/login" method="post">
+        <input type="hidden" name="csrf_token" value="{{ token }}">
+        <label>Password<input type="password" name="password" required maxlength="1024" autocomplete="current-password" autofocus></label>
+        <button class="btn primary" style="width:100%;margin-top:20px" type="submit">Sign in</button>
+      </form>
+      <p class="fine" style="margin-top:20px">Your session expires after 8 hours.</p>
+      {% else %}
+      <p class="muted" style="margin-top:20px">Create your password in your terminal with <code>python app.py --set-password</code> using this project's virtual environment, then refresh this page.</p>
+      {% endif %}
+    </section>
+  </div>
+  {% else %}
+  <aside class="rail">
+    <div class="brand"><span class="mark">s</span><span class="wordmark">studio<span class="muted">crm</span></span></div>
+    <div class="nav-active"><span aria-hidden="true">◫</span><span class="rail-text"> &nbsp; Lead workspace</span></div>
+    <button id="railScript" class="btn mt-4" title="Open call script"><span aria-hidden="true">☷</span><span class="rail-text">Call script</span></button>
+    <div class="spacer"></div>
+    <div class="rail-bottom fine"><span class="online">Local workspace</span><p class="mt-3">Good conversations.<br>Better client relationships.</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="row"><span class="muted">Workspace</span><span class="muted">/</span><span>Leads & clients</span></div><div class="row"><span class="eyebrow" id="today"></span><button class="btn small" id="scriptToggle" aria-controls="scriptPanel" aria-expanded="false">☷ Call script</button><form action="/logout" method="post"><input type="hidden" name="csrf_token" value="{{ token }}"><button class="btn small" type="submit">Sign out</button></form></div></header>
+    <section class="intro"><div><div class="eyebrow mb-3">A little outreach. A lot of possibility.</div><h1>Your next client starts here.</h1><p class="muted">Keep every conversation moving forward.</p></div><button class="btn primary" id="addLead">＋ Add New Lead</button></section>
+    <section class="stats" aria-label="Dashboard statistics">
+      <div class="stat card"><span class="muted">Total Leads</span><strong id="statTotal">—</strong><span class="fine">Your growing pipeline</span></div>
+      <div class="stat card"><span class="muted">Calls Logged Today</span><strong id="statCalls">—</strong><span class="fine">Every conversation counts</span></div>
+      <div class="stat card"><span class="muted">Follow-Ups Due / Overdue</span><strong id="statDue">—</strong><span class="fine">Scheduled for now or earlier</span></div>
+      <div class="stat card" title="Active Client + Paid + a nonzero project price or monthly fee"><span class="muted">Active Paying Clients</span><strong id="statActive">—</strong><span class="fine">Active · paid · nonzero pricing</span></div>
+    </section>
+    <section class="card overflow-hidden">
+      <div class="row wrap p-4"><div class="spacer"><h2 class="font-semibold text-base">Your pipeline <span class="muted text-xs font-normal" id="resultCount"></span></h2></div><button class="btn small" id="importButton">↑ Import CSV</button><a class="btn small" href="/api/backup" download="crm.db" title="Backs up database records and script. Copy uploads separately.">↓ Download Database Backup</a></div>
+      <div class="px-4 pb-4"><label for="search" class="sr-only">Search leads</label><input id="search" type="search" placeholder="Search business, contact, phone, email or city / niche…" autocomplete="off"></div>
+      <nav class="filters" id="filters" aria-label="Filter by status"></nav>
+      <div class="table-wrap"><table><thead><tr><th>Business / contact</th><th>City / niche</th><th>Phone</th><th>Status</th><th>Next follow-up</th><th>Project / monthly</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+      <div id="empty" class="empty" hidden><span style="font-size:28px;color:var(--accent)">↗</span><strong id="emptyTitle">Make room for your next client.</strong><p id="emptyText">Add your first lead or import a CSV to get started.</p><button class="btn primary mt-5" id="emptyAdd">＋ Add New Lead</button></div>
+      <div class="row p-4 border-t border-[#2c3035] fine"><span class="online">Saved on this computer</span><span class="spacer"></span><span>One good conversation at a time.</span></div>
+    </section>
+    <p class="fine mt-4">Database backups include leads, notes, captions and your script. Copy the uploads folder separately to back up photos and files.</p>
+  </main>
+
+  <aside id="profile" class="drawer" role="dialog" aria-modal="false" aria-labelledby="profileTitle" hidden>
+    <div class="drawer-head"><div class="min-w-0"><div class="eyebrow mb-2">Client workspace</div><h2 id="profileTitle" class="text-2xl font-semibold break-words">New lead</h2><div id="profileMeta" class="fine mt-2"></div></div><button class="btn small" id="closeProfile" aria-label="Close client profile">✕</button></div>
+    <div class="row wrap mt-4"><div class="row wrap spacer" id="quickLinks"></div><button class="btn small" id="profileScript">☷ Call script</button></div>
+    <nav class="tabs" aria-label="Profile sections"><button data-tab="details" class="active">Details</button><button data-tab="timeline">Timeline <span id="noteCount"></span></button><button data-tab="assets">Assets <span id="assetCount"></span></button></nav>
+    <section id="detailsTab">
+      <form id="leadForm">
+        <div class="field-grid">
+          <label class="span-2">Business name *<input name="business_name" required maxlength="10000" autocomplete="organization"></label>
+          <label>Contact name<input name="contact_name" autocomplete="name"></label><label>City / niche<input name="city_niche"></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label><label>Email<input name="email" type="email" autocomplete="email"></label>
+          <label>Google Maps URL<input name="google_maps_url" type="url" placeholder="https://maps.google.com/…"></label><label>Current website<input name="current_website" type="url" placeholder="https://…"></label>
+          <label>Status<select name="status">{% for value in statuses %}<option>{{ value }}</option>{% endfor %}</select></label>
+          <label>Next follow-up · local time<input name="next_followup" type="datetime-local"><span id="followupHint" class="block mt-1"></span></label>
+        </div>
+        <h3 class="section-title">Project & billing</h3><div class="field-grid">
+          <label>Project price<input name="project_price" type="number" min="0" max="999999999" step="0.01" value="0"></label>
+          <label>Monthly fee<input name="monthly_fee" type="number" min="0" max="999999999" step="0.01" value="0"></label>
+          <label class="span-2">Payment status<select name="payment_status">{% for value in payments %}<option>{{ value }}</option>{% endfor %}</select></label>
+        </div>
+        <h3 class="section-title">Website essentials</h3><div class="field-grid">
+          <label class="span-2">Brand colors<input name="brand_colors" placeholder="#122620, #D6AD60"></label>
+          <label class="span-2">Social links<textarea name="social_links" rows="3" placeholder="Instagram, Facebook, LinkedIn…"></textarea></label>
+          <label class="span-2">Hosting notes<textarea name="hosting_notes" rows="4" placeholder="Domain, hosting provider, renewal dates, technical notes…"></textarea></label>
+        </div>
+        <div class="savebar"><span class="fine" id="saveStatus">Stored in your local database</span><button class="btn primary" type="submit">Save lead</button></div>
+      </form>
+    </section>
+    <section id="timelineTab" hidden>
+      <form id="noteForm" class="card p-4"><label>Type of note<select name="tag">{% for value in tags %}<option>{{ value }}</option>{% endfor %}</select></label><label class="mt-3">What happened?<textarea name="content" rows="4" required maxlength="20000" placeholder="Call outcome, next steps, or a client request…"></textarea></label><div class="row mt-3"><span class="fine spacer">Timestamp added when saved</span><button class="btn primary" type="submit">Add note</button></div></form>
+      <h3 class="section-title">Activity · oldest to newest</h3><div id="timeline"></div>
+    </section>
+    <section id="assetsTab" hidden>
+      <div id="dropzone"><div class="text-2xl mb-2">↑</div><p>Drop client photos, logos or PDFs here</p><p class="fine mt-1 mb-4">PNG, JPG, GIF, WebP, PDF · 12 MB each · 32 MB per batch · 20 files</p><button class="btn" id="chooseFiles">Choose files</button><input type="file" id="assetInput" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.pdf" hidden></div>
+      <p id="uploadStatus" class="fine mt-3" aria-live="polite"></p><div id="gallery" class="gallery"></div>
+    </section>
+  </aside>
+
+  <aside id="scriptPanel" class="script-panel" aria-labelledby="scriptTitle" hidden>
+    <div class="row"><div class="spacer"><div class="eyebrow mb-2">A little confidence, on hand</div><h2 id="scriptTitle" class="text-lg font-semibold">Your call companion</h2></div><button class="btn small" id="closeScript" aria-label="Close call script">✕</button></div>
+    <p class="muted text-sm mt-4 mb-6">Make it your own. Listen first, keep it human, and agree on a next step.</p>
+    <form id="scriptForm"><label>Cold-call script<textarea id="scriptText" rows="14" maxlength="30000"></textarea></label><label class="mt-6">Handling objections<textarea id="objectionsText" rows="12" maxlength="30000"></textarea></label><button class="btn primary mt-4 w-full" type="submit">Save call script</button><p class="fine mt-3" id="scriptStatus">Saved in your local database</p></form>
+  </aside>
+
+  <dialog id="importDialog" aria-labelledby="importTitle"><div class="row"><h2 class="text-xl font-semibold spacer" id="importTitle">Import your next opportunities</h2><button class="btn small" id="closeImport" aria-label="Close CSV import">✕</button></div><p class="muted my-4">Upload a comma-separated UTF-8 CSV. Each row becomes a new lead. Reimporting a file creates duplicates.</p><p class="text-sm mb-3">Required: <code>business_name</code>. Optional columns match the lead fields, including <code>contact_name</code>, <code>phone</code>, <code>email</code>, <code>city_niche</code>, <code>google_maps_url</code> and <code>current_website</code>.</p><p class="fine mb-4">Common headers such as Business Name, Phone Number and Website are accepted. Start website URLs with https://. Follow-up format: YYYY-MM-DDTHH:MM. Maximum 5 MB / 10,000 rows. Invalid rows cancel the whole import.</p><button class="btn small mb-4" id="csvTemplate">↓ Download CSV template</button><form id="importForm"><label>CSV file<input type="file" name="file" accept=".csv,text/csv" required></label><button class="btn primary mt-4" type="submit">Import leads</button></form></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const CSRF = {{ token|tojson }}, STATUSES = {{ statuses|tojson }};
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = value => Number(value || 0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+    const date = value => value ? new Date(value.replace(' ','T')).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}) : 'Not scheduled';
+    const overdue = value => Boolean(value && new Date(value.replace(' ','T')) <= new Date());
+    const leadForm = $('leadForm');
+    let activeId = null, activeLead = null, currentStatus = '', profileDirty = false, scriptDirty = false;
+    let pending = 0, listVersion = 0, openVersion = 0, toastTimer, searchTimer, lastFocus;
+    const dirtyCaptions = new Set();
+    function toast(message, error=false) { clearTimeout(toastTimer); $('toast').textContent=message; $('toast').className=error?'error':''; $('toast').hidden=false; toastTimer=setTimeout(()=>$('toast').hidden=true,6500); }
+    async function api(path, options={}) {
+      const headers = {'X-CSRF-Token':CSRF,...(options.headers||{})};
+      if(options.body && !(options.body instanceof FormData)){headers['Content-Type']='application/json';options.body=JSON.stringify(options.body);}
+      const response = await fetch(path,{...options,headers});
+      const data = await response.json().catch(()=>({error:'Unexpected server response. Reload and try again.'}));
+      if(response.status===401){window.location.assign('/login');throw new Error('Session expired. Please sign in again.');}
+      if(!response.ok) throw new Error(data.error || 'Request failed.');
+      return data;
+    }
+    async function task(button, action) {
+      if(button?.disabled) return;
+      if(pending){toast('Please wait for the current save or upload.');return;}
+      if(button) button.disabled=true;
+      const panels=[$('profile'),$('scriptForm'),$('importForm')];
+      panels.forEach(panel=>{panel.inert=true;panel.setAttribute('aria-busy','true');});
+      pending++;
+      try { await action(); } catch(error) { toast(error.message,true); }
+      finally { pending--; panels.forEach(panel=>{panel.inert=false;panel.removeAttribute('aria-busy');}); if(button) button.disabled=false; }
+    }
+    function badge(status) {
+      const tone=status==='Active Client'?'green':['Follow-Up Needed','Pitch Sent'].includes(status)?'amber':status==='Not Interested'?'red':'';
+      return `<span class="badge ${tone}">${esc(status)}</span>`;
+    }
+    async function refreshStats() {
+      const s=await api('/api/stats');
+      for(const [id,key] of [['statTotal','total'],['statCalls','calls'],['statDue','due'],['statActive','active']]) $(id).textContent=s[key];
+      $('statDue').classList.toggle('overdue',s.due>0);
+    }
+    async function refreshLeads() {
+      const version=++listVersion;
+      const leads=await api('/api/leads?'+new URLSearchParams({q:$('search').value,status:currentStatus}));
+      if(version!==listVersion)return;
+      $('resultCount').textContent=`/ ${leads.length} ${leads.length===1?'lead':'leads'}`;
+      $('empty').hidden=leads.length>0;
+      $('emptyTitle').textContent=currentStatus||$('search').value?'No leads match this view.':'Make room for your next client.';
+      $('emptyText').textContent=currentStatus||$('search').value?'Try another search or status filter.':'Add your first lead or import a CSV to get started.';
+      $('leadRows').innerHTML=leads.map(l=>`<tr><td><div class="row"><span class="avatar">${esc(l.business_name.slice(0,2).toUpperCase())}</span><div><button class="lead-name" data-open="${l.id}">${esc(l.business_name)}</button><div class="fine">${esc(l.contact_name||l.email||'No contact yet')}</div></div></div></td><td class="muted">${esc(l.city_niche||'—')}</td><td>${l.phone?`<a href="tel:${esc(l.phone.replace(/[^+\d*#,;]/g,''))}" class="hover:text-lime-200">${esc(l.phone)}</a>`:'<span class="muted">—</span>'}</td><td>${badge(l.status)}</td><td class="${overdue(l.next_followup)?'overdue':'muted'}">${esc(date(l.next_followup))}${overdue(l.next_followup)?'<div class="fine overdue">Due / overdue</div>':''}</td><td>${money(l.project_price)}<div class="fine">${money(l.monthly_fee)} / mo</div></td></tr>`).join('');
+    }
+    const refresh = () => Promise.all([refreshLeads(),refreshStats()]);
+    function hasProfileDraft(){return profileDirty || Boolean($('noteForm').elements.content.value.trim()) || dirtyCaptions.size>0;}
+    function canLeave(){if(pending){toast('Please wait for the current save or upload.');return false;}return !hasProfileDraft() || confirm('Discard unsaved profile, note or caption changes?');}
+    function setTab(name){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));for(const t of ['details','timeline','assets']) $(t+'Tab').hidden=t!==name;}
+    function updateFollowup(){const value=leadForm.elements.next_followup.value;leadForm.elements.next_followup.classList.toggle('overdue',overdue(value));$('followupHint').textContent=overdue(value)?'This follow-up is due / overdue.':'';$('followupHint').className='block mt-1 overdue';}
+    function renderQuickLinks(lead) {
+      $('quickLinks').innerHTML=(lead.phone?`<a class="btn small" href="tel:${esc(lead.phone.replace(/[^+\d*#,;]/g,''))}">↗ ${esc(lead.phone)}</a><button class="btn small" id="copyPhone">Copy phone</button>`:'')+
+        (lead.google_maps_url?`<a class="btn small" href="${esc(lead.google_maps_url)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>`:'')+
+        (lead.current_website?`<a class="btn small" href="${esc(lead.current_website)}" target="_blank" rel="noopener noreferrer">Website ↗</a>`:'');
+      if($('copyPhone')) $('copyPhone').onclick=()=>task($('copyPhone'),async()=>{await navigator.clipboard.writeText(lead.phone);toast('Phone number copied.');});
+    }
+    function renderRelated(lead) {
+      $('noteCount').textContent=`(${lead.notes.length})`;$('assetCount').textContent=`(${lead.assets.length})`;
+      $('timeline').innerHTML=lead.notes.length?lead.notes.map(n=>`<article class="note ${n.is_resolved?'resolved':''}"><div class="row wrap"><span class="badge ${n.tag==='Problem/Bug'?'red':''}">${esc(n.tag)}</span><time>${esc(date(n.created_at))}</time></div><p>${esc(n.content)}</p>${['Website Update','Problem/Bug'].includes(n.tag)?`<label class="row"><input type="checkbox" data-resolve="${n.id}" ${n.is_resolved?'checked':''}> Resolved</label>`:''}</article>`).join(''):'<p class="muted">No notes yet. Log the first conversation above.</p>';
+      $('gallery').innerHTML=lead.assets.length?lead.assets.map(a=>`<article class="asset card">${a.filename.endsWith('.pdf')?'<div class="preview pdf">PDF</div>':`<a href="/uploads/${a.filename}" target="_blank" rel="noopener"><img class="preview" src="/uploads/${a.filename}" alt="${esc(a.caption||a.original_name)}" loading="lazy"></a>`}<p class="filename" title="${esc(a.original_name)}">${esc(a.original_name)}</p><label>Caption<input data-caption="${a.id}" value="${esc(a.caption)}" maxlength="1000"></label><div class="row wrap mt-3"><button class="btn small" data-save-caption="${a.id}">Save</button><a class="btn small" href="/uploads/${a.filename}?download=1" download>↓ Download</a></div></article>`).join(''):'<p class="muted span-2">No assets yet. Add the files that make this business theirs.</p>';
+    }
+    async function openProfile(id=null) {
+      if(!$('profile').hidden && !canLeave()) return;
+      const version=++openVersion;
+      const lead=id?await api('/api/leads/'+id):null;
+      if(version!==openVersion)return;
+      lastFocus=document.activeElement;activeId=id;activeLead=lead;profileDirty=false;dirtyCaptions.clear();
+      leadForm.reset();$('noteForm').reset();$('uploadStatus').textContent='';
+      if(lead)for(const input of leadForm.elements)if(input.name)input.value=lead[input.name]??'';
+      $('profileTitle').textContent=lead?.business_name||'Add a new lead';
+      $('profileMeta').textContent=lead?`Added ${date(lead.created_at)}`:'A new conversation starts with a name.';
+      $('saveStatus').textContent='Stored in your local database';
+      renderQuickLinks(lead||{});renderRelated(lead||{notes:[],assets:[]});
+      document.querySelectorAll('[data-tab]').forEach(b=>b.disabled=!id&&b.dataset.tab!=='details');
+      setTab('details');updateFollowup();$('profile').hidden=false;$('profile').scrollTop=0;leadForm.elements.business_name.focus();
+    }
+    async function refreshRelated(){const id=activeId;const lead=await api('/api/leads/'+id);if(activeId===id){activeLead=lead;renderRelated(lead);}}
+    function closeProfile(){if(!canLeave())return;++openVersion;$('profile').hidden=true;activeId=null;profileDirty=false;dirtyCaptions.clear();$('noteForm').reset();lastFocus?.focus();}
+    function toggleScript(){const open=$('scriptPanel').hidden;$('scriptPanel').hidden=!open;document.body.classList.toggle('script-open',open);$('scriptToggle').setAttribute('aria-expanded',String(open));if(open)$('scriptText').focus();else $('scriptToggle').focus();}
+
+    $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+    $('filters').innerHTML=['All',...STATUSES].map((s,i)=>`<button class="filter ${i===0?'active':''}" aria-pressed="${i===0}" data-status="${esc(i?s:'')}">${esc(s)}</button>`).join('');
+    $('filters').onclick=e=>{const b=e.target.closest('[data-status]');if(!b)return;currentStatus=b.dataset.status;document.querySelectorAll('[data-status]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});refreshLeads().catch(e=>toast(e.message,true));};
+    $('search').oninput=()=>{++listVersion;clearTimeout(searchTimer);searchTimer=setTimeout(()=>refreshLeads().catch(e=>toast(e.message,true)),180);};
+    $('leadRows').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openProfile(Number(b.dataset.open)).catch(e=>toast(e.message,true));};
+    $('addLead').onclick=$('emptyAdd').onclick=()=>openProfile().catch(e=>toast(e.message,true));
+    $('closeProfile').onclick=closeProfile;
+    document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+    leadForm.oninput=()=>{profileDirty=true;$('saveStatus').textContent='Unsaved changes';updateFollowup();};
+    leadForm.onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(leadForm));task(e.submitter,async()=>{const isNew=!activeId;const lead=await api(isNew?'/api/leads':'/api/leads/'+activeId,{method:isNew?'POST':'PUT',body:data});activeId=lead.id;activeLead=lead;profileDirty=false;$('profileTitle').textContent=lead.business_name;$('profileMeta').textContent=`Added ${date(lead.created_at)}`;$('saveStatus').textContent='All changes saved';renderQuickLinks(lead);document.querySelectorAll('[data-tab]').forEach(b=>b.disabled=false);toast(isNew?'Lead added. Ready for the first call.':'Lead saved.');await refresh();});};
+    $('noteForm').onsubmit=e=>{e.preventDefault();if(dirtyCaptions.size){toast('Save your asset captions before adding a note.',true);return;}task(e.submitter,async()=>{await api(`/api/leads/${activeId}/notes`,{method:'POST',body:Object.fromEntries(new FormData(e.target))});e.target.elements.content.value='';await Promise.all([refreshRelated(),refreshStats()]);toast('Note added to the timeline.');});};
+    $('timeline').onchange=e=>{const box=e.target.closest('[data-resolve]');if(!box)return;const value=box.checked;task(box,async()=>{try{await api('/api/notes/'+box.dataset.resolve,{method:'PATCH',body:{is_resolved:value}});box.closest('.note').classList.toggle('resolved',value);}catch(error){box.checked=!value;throw error;}});};
+    $('gallery').oninput=e=>{if(e.target.dataset.caption)dirtyCaptions.add(e.target.dataset.caption);};
+    $('gallery').onclick=e=>{const button=e.target.closest('[data-save-caption]');if(!button)return;task(button,async()=>{const id=button.dataset.saveCaption;const input=document.querySelector(`[data-caption="${id}"]`);const caption=input.value;await api('/api/assets/'+id,{method:'PATCH',body:{caption}});if(input.value===caption)dirtyCaptions.delete(id);toast('Caption saved.');});};
+    async function upload(files){if(!files.length)return;if(dirtyCaptions.size){toast('Save your captions before uploading more files.',true);return;}if(pending){toast('Please wait for the current operation.');return;}await task($('chooseFiles'),async()=>{const data=new FormData();for(const file of files)data.append('files',file);$('uploadStatus').textContent='Uploading files to your computer…';try{const result=await api(`/api/leads/${activeId}/assets`,{method:'POST',body:data});await refreshRelated();$('uploadStatus').textContent=`${result.uploaded} file(s) saved to uploads/.`;toast('Client assets saved.');}finally{$('assetInput').value='';if($('uploadStatus').textContent.startsWith('Uploading'))$('uploadStatus').textContent='Upload did not complete. Try again.';}});}
+    $('chooseFiles').onclick=()=>$('assetInput').click();$('assetInput').onchange=e=>upload([...e.target.files]);
+    for(const event of ['dragenter','dragover'])$('dropzone').addEventListener(event,e=>{e.preventDefault();$('dropzone').classList.add('dragging');});
+    $('dropzone').ondragleave=()=>$('dropzone').classList.remove('dragging');$('dropzone').ondrop=e=>{e.preventDefault();$('dropzone').classList.remove('dragging');upload([...e.dataTransfer.files]);};
+    document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
+    $('scriptToggle').onclick=$('railScript').onclick=$('profileScript').onclick=$('closeScript').onclick=toggleScript;
+    $('scriptForm').oninput=()=>{scriptDirty=true;$('scriptStatus').textContent='Unsaved script changes';};
+    $('scriptForm').onsubmit=e=>{e.preventDefault();const data={script:$('scriptText').value,objections:$('objectionsText').value};task(e.submitter,async()=>{await api('/api/script',{method:'PUT',body:data});scriptDirty=data.script!==$('scriptText').value||data.objections!==$('objectionsText').value;$('scriptStatus').textContent=scriptDirty?'Unsaved script changes':'Saved in your local database';toast('Call script saved.');});};
+    $('importButton').onclick=()=>$('importDialog').showModal();$('closeImport').onclick=()=>{if(!pending)$('importDialog').close();};
+    $('importDialog').addEventListener('cancel',e=>{if(pending)e.preventDefault();});
+    $('importForm').onsubmit=e=>{e.preventDefault();task(e.submitter,async()=>{const result=await api('/api/import',{method:'POST',body:new FormData(e.target)});$('importDialog').close();e.target.reset();await refresh();toast(`${result.imported} leads imported.`);});};
+    $('csvTemplate').onclick=()=>{const text='business_name,contact_name,phone,email,city_niche,google_maps_url,current_website,status,project_price,payment_status,monthly_fee,next_followup,brand_colors,social_links,hosting_notes\r\n';const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='leads-template.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('importDialog').open){if(!$('scriptPanel').hidden)toggleScript();else if(!$('profile').hidden)closeProfile();}});
+    window.addEventListener('beforeunload',e=>{if(profileDirty||scriptDirty||dirtyCaptions.size||$('noteForm').elements.content.value.trim()||pending){e.preventDefault();e.returnValue='';}});
+    async function init(){try{const [settings]=await Promise.all([api('/api/script'),refresh()]);$('scriptText').value=settings.script;$('objectionsText').value=settings.objections;}catch(error){toast(error.message,true);$('empty').hidden=false;$('emptyTitle').textContent='Could not load the workspace.';$('emptyText').textContent='Make sure Flask is running, then reload this page.';}}
+    init();
+    setInterval(()=>{if(document.visibilityState==='visible'&&!pending){refresh().catch(()=>{});if(!$('profile').hidden)updateFollowup();}},60000);
+  </script>
+  {% endif %}
+  <script>window.addEventListener('pageshow',event=>{if(event.persisted)window.location.reload();});</script>
+</body>
+</html>
